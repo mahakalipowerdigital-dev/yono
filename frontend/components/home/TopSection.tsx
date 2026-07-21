@@ -16,13 +16,13 @@ export default function TopSection({ topGames }: { topGames: Game[] }) {
           18+ ONLY
         </div>
         <Badge variant="outline" className="mb-2 bg-black/40 text-yellow-300 border-yellow-500/50 text-[10px] md:text-xs px-4 py-1">
-          YonoAppBazaar Informs You
+          YonoGameKaaTufan Informs You
         </Badge>
         <h2 className="text-lg md:text-2xl font-black uppercase tracking-wider mb-2 text-yellow-100 drop-shadow-md">
           India's Top Games Download Platform
         </h2>
         <p className="text-[10px] md:text-xs text-yellow-100/80 max-w-2xl font-medium leading-relaxed">
-          The apps listed on YonoAppBazaar are not operated by us. These apps involve financial risk and can be addictive. Please play at your own risk.
+          The apps listed on YonoGameKaaTufan are not operated by us. These apps involve financial risk and can be addictive. Please play at your own risk.
         </p>
       </div>
 

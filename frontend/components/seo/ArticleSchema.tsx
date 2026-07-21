@@ -1,4 +1,4 @@
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonoappbazaar.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com";
 
 interface ArticleSchemaProps {
   title: string;
@@ -27,15 +27,15 @@ export default function ArticleSchema({
     dateModified: dateModified || new Date().toISOString().split("T")[0],
     author: {
       "@type": "Organization",
-      name: "YonoAppBazaar",
+      name: "YonoGameKaaTufan",
       url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",
-      name: "YonoAppBazaar",
+      name: "YonoGameKaaTufan",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo2.png`,
+        url: `${SITE_URL}/yonogamekaatufan.jpg`,
       },
     },
     ...(image ? { image: { "@type": "ImageObject", url: image } } : {}),

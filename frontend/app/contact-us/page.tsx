@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Get in touch with YonoAppBazaar for any inquiries or support.",
+  description: "Get in touch with YonoGameKaaTufan for any inquiries or support.",
 };
 
 export default function ContactUsPage() {

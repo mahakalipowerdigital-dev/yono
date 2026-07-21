@@ -26,46 +26,38 @@ const righteous = Righteous({
 
 export const metadata: Metadata = {
   title: {
-    default: "YonoAppBazaar – Yono APK Download, Rummy Games & Android Apps",
-    template: "%s | YonoAppBazaar",
+    default: "YonoGameKaaTufan – Yono APK Download, Rummy Games & Android Apps",
+    template: "%s | YonoGameKaaTufan",
   },
   description:
-    "YonoAppBazaar is your trusted platform to download the latest APK games and Yono apps. Safe, fast, and free downloads with exclusive bonuses for rummy, teen patti, slots and more.",
+    "YonoGameKaaTufan is your trusted platform to download the latest APK games and Yono apps. Safe, fast, and free downloads with exclusive bonuses for rummy, teen patti, slots and more.",
   keywords: [
     "yono apk download",
     "yono games",
     "yono rummy",
-    "yono app bazaar",
+    "yono game kaa tufan",
     "apk download",
     "rummy app",
     "android games",
     "game download",
   ],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://yonoappbazaar.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com"),
   icons: {
-    icon: [
-      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/icon-144.png", sizes: "144x144", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
-    apple: [
-      { url: "/apple-icon-180.png", sizes: "180x180", type: "image/png" },
-    ],
+    icon: "/yonogamekaatufan.jpg",
+    shortcut: "/yonogamekaatufan.jpg",
+    apple: "/yonogamekaatufan.jpg",
   },
   openGraph: {
     type: "website",
-    siteName: "YonoAppBazaar",
-    title: "YonoAppBazaar – Yono APK Download, Rummy Games & Android Apps",
+    siteName: "YonoGameKaaTufan",
+    title: "YonoGameKaaTufan – Yono APK Download, Rummy Games & Android Apps",
     description: "Your trusted platform for the latest APK games and Yono apps. Safe, fast downloads with exclusive bonuses.",
-    images: [{ url: "/logo2.png", width: 500, height: 500, alt: "YonoAppBazaar Logo" }],
+    images: [{ url: "/yonogamekaatufan.jpg", width: 500, height: 500, alt: "YonoGameKaaTufan Logo" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "YonoAppBazaar – Yono APK Download, Games & Apps",
-    images: ["/logo2.png"],
+    title: "YonoGameKaaTufan – Yono APK Download, Games & Apps",
+    images: ["/yonogamekaatufan.jpg"],
   },
   robots: {
     index: true,

@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for YonoAppBazaar",
+  description: "Privacy Policy for YonoGameKaaTufan",
 };
 
 export default function PrivacyPolicyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
           
           <h2 className="text-2xl font-semibold text-white mt-8 mb-4">1. Information We Collect</h2>
           <p>
-            YonoAppBazaar ("we," "our," or "us") is committed to protecting your privacy. We collect minimal information to provide you with the best experience. The information we may collect includes your IP address, browser type, device information, and anonymous usage data.
+            YonoGameKaaTufan ("we," "our," or "us") is committed to protecting your privacy. We collect minimal information to provide you with the best experience. The information we may collect includes your IP address, browser type, device information, and anonymous usage data.
           </p>
 
           <h2 className="text-2xl font-semibold text-white mt-8 mb-4">2. How We Use Your Information</h2>
@@ -37,12 +37,12 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="text-2xl font-semibold text-white mt-8 mb-4">4. Third-Party Links & Applications</h2>
           <p>
-            Our Service may contain links to third-party web sites or services, and provides downloads for third-party applications that are not owned or controlled by YonoAppBazaar. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites or services.
+            Our Service may contain links to third-party web sites or services, and provides downloads for third-party applications that are not owned or controlled by YonoGameKaaTufan. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites or services.
           </p>
           <div className="p-6 bg-red-950/30 border-l-4 border-red-500 rounded-r-lg mt-4 mb-6">
             <h3 className="text-xl font-bold text-red-400 mb-2 uppercase tracking-wide">⚠️ Explicit Warning</h3>
             <p className="text-red-200/90 font-medium leading-relaxed">
-              We do not verify the data collection practices of the third-party applications available for download on this platform. You expressly understand that any application you download is used strictly at your own risk. YonoAppBazaar is not responsible for any data breaches, privacy violations, or financial losses caused by these third-party applications. Play at your own risk. Download at your own risk.
+              We do not verify the data collection practices of the third-party applications available for download on this platform. You expressly understand that any application you download is used strictly at your own risk. YonoGameKaaTufan is not responsible for any data breaches, privacy violations, or financial losses caused by these third-party applications. Play at your own risk. Download at your own risk.
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="text-2xl font-semibold text-white mt-8 mb-4">6. Contact Us</h2>
           <p>
-            If you have any questions about this Privacy Policy, please contact us at contact@yonoappbazaar.com.
+            If you have any questions about this Privacy Policy, please contact us at contact@yonogamekaatufan.com.
           </p>
         </div>
       </div>

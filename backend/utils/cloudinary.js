@@ -6,7 +6,7 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-const uploadImage = async (filePath, folder = 'yonoappbazaar') => {
+const uploadImage = async (filePath, folder = 'yonogamekaatufan') => {
   try {
     const result = await cloudinary.uploader.upload(filePath, {
       folder,
@@ -21,7 +21,7 @@ const uploadImage = async (filePath, folder = 'yonoappbazaar') => {
   }
 };
 
-const uploadScreenshot = async (filePath, folder = 'yonoappbazaar/screenshots') => {
+const uploadScreenshot = async (filePath, folder = 'yonogamekaatufan/screenshots') => {
   try {
     const result = await cloudinary.uploader.upload(filePath, {
       folder,

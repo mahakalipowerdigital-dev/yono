@@ -9,7 +9,7 @@ import InternalLinkSection from "@/components/seo/InternalLinkSection";
 export const metadata: Metadata = {
   title: "Yono Rummy APK Download (2026) – Play & Earn Real Cash",
   description:
-    "Download Yono Rummy APK for Android. Play Indian rummy online, win real cash, and get up to ₹500 sign-up bonus. Safe and free Yono Rummy download at YonoAppBazaar.",
+    "Download Yono Rummy APK for Android. Play Indian rummy online, win real cash, and get up to ₹500 sign-up bonus. Safe and free Yono Rummy download at YonoGameKaaTufan.",
   keywords: [
     "yono rummy",
     "yono rummy apk",
@@ -52,7 +52,7 @@ const faqData = [
   {
     question: "Do I get a bonus for downloading Yono Rummy?",
     answer:
-      "Yes! Most Yono Rummy apps offer welcome bonuses of ₹50 to ₹500 upon registration. Some also offer referral bonuses when you invite friends. Check individual game pages on YonoAppBazaar for specific bonus amounts.",
+      "Yes! Most Yono Rummy apps offer welcome bonuses of ₹50 to ₹500 upon registration. Some also offer referral bonuses when you invite friends. Check individual game pages on YonoGameKaaTufan for specific bonus amounts.",
   },
 ];
 
@@ -119,7 +119,7 @@ export default async function YonoRummyPage() {
                 Rummy is one of India&apos;s most beloved card games, and Yono Rummy apps bring this classic game to the digital world. Players can join practice tables to learn, participate in cash games to win real money, or enter tournaments for massive prize pools. The best part? Most Yono Rummy apps offer generous welcome bonuses just for signing up.
               </p>
               <p>
-                At <strong className="text-foreground">YonoAppBazaar</strong>, we list the best Yono Rummy apps with verified download links, detailed reviews, and accurate bonus information. Browse our curated collection below or visit our <Link href="/yono-apk-download" className="text-green-cta hover:underline">Yono APK download</Link> page for all types of Yono games.
+                At <strong className="text-foreground">YonoGameKaaTufan</strong>, we list the best Yono Rummy apps with verified download links, detailed reviews, and accurate bonus information. Browse our curated collection below or visit our <Link href="/yono-apk-download" className="text-green-cta hover:underline">Yono APK download</Link> page for all types of Yono games.
               </p>
             </div>
           </section>

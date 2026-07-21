@@ -23,9 +23,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 font-bold text-xl" style={{ fontFamily: "var(--font-logo)" }}>
-            <Image src="/logo2.png" alt="YonoAppBazaar Logo" width={40} height={40} className="h-8 w-auto object-contain" priority />
+            <Image src="/yonogamekaatufan.jpg" alt="YonoGameKaaTufan Logo" width={40} height={40} className="h-8 w-auto object-contain" priority />
             <span className="bg-gradient-to-r from-green-cta to-gold bg-clip-text text-transparent">
-              YonoAppBazaar
+              YonoGameKaaTufan
             </span>
           </Link>
 

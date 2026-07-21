@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 export const metadata: Metadata = {
   title: "Yono Games – Download Best Yono Game APKs for Android (2026)",
   description:
-    "Explore and download the best Yono games for Android. Play rummy, teen patti, slots, spin games and more. Free APK downloads with exclusive bonuses at YonoAppBazaar.",
+    "Explore and download the best Yono games for Android. Play rummy, teen patti, slots, spin games and more. Free APK downloads with exclusive bonuses at YonoGameKaaTufan.",
   keywords: [
     "yono games",
     "yono game download",
@@ -32,7 +32,7 @@ const faqData = [
   {
     question: "Which is the best Yono game?",
     answer:
-      "The best Yono game depends on your preferences. For card game lovers, Yono Rummy is the most popular. For casual gaming, spin and slots games are great. Browse YonoAppBazaar to explore all options.",
+      "The best Yono game depends on your preferences. For card game lovers, Yono Rummy is the most popular. For casual gaming, spin and slots games are great. Browse YonoGameKaaTufan to explore all options.",
   },
   {
     question: "Are Yono games free to play?",
@@ -42,7 +42,7 @@ const faqData = [
   {
     question: "How many Yono games are available?",
     answer:
-      "YonoAppBazaar lists hundreds of Yono games across multiple categories. We add new games regularly, so check back often for the latest additions.",
+      "YonoGameKaaTufan lists hundreds of Yono games across multiple categories. We add new games regularly, so check back often for the latest additions.",
   },
   {
     question: "Can I earn real money from Yono games?",
@@ -101,7 +101,7 @@ export default async function YonoGamesPage() {
           </h1>
 
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-            Discover the best <strong>Yono games</strong> available for Android in 2026. From exciting rummy tournaments to thrilling slot machines, YonoAppBazaar brings you the most popular Yono game APKs with free downloads and exclusive bonuses.
+            Discover the best <strong>Yono games</strong> available for Android in 2026. From exciting rummy tournaments to thrilling slot machines, YonoGameKaaTufan brings you the most popular Yono game APKs with free downloads and exclusive bonuses.
           </p>
 
           {/* About Yono Games */}
@@ -117,7 +117,7 @@ export default async function YonoGamesPage() {
                 What makes Yono games unique is their focus on accessibility and rewards. Most games offer generous sign-up bonuses (typically ₹50 to ₹500), easy-to-understand gameplay, and real cash withdrawal options. Whether you&apos;re a beginner or an experienced gamer, there&apos;s always a Yono game that matches your skill level and preferences.
               </p>
               <p>
-                YonoAppBazaar serves as your complete guide to the Yono gaming ecosystem. We list, verify, and provide download links for all popular Yono games. Browse our categories to find the perfect game, or check out our curated picks below.
+                YonoGameKaaTufan serves as your complete guide to the Yono gaming ecosystem. We list, verify, and provide download links for all popular Yono games. Browse our categories to find the perfect game, or check out our curated picks below.
               </p>
             </div>
           </section>
@@ -158,11 +158,11 @@ export default async function YonoGamesPage() {
           {/* Why Choose Yono Games */}
           <section className="mb-8">
             <h2 className="text-2xl font-bold mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              Why Choose Yono Games from YonoAppBazaar?
+              Why Choose Yono Games from YonoGameKaaTufan?
             </h2>
             <div className="bg-card border border-border rounded-2xl p-6 space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                With hundreds of gaming apps available online, choosing the right Yono game can be overwhelming. That&apos;s where YonoAppBazaar comes in. We simplify your search by providing:
+                With hundreds of gaming apps available online, choosing the right Yono game can be overwhelming. That&apos;s where YonoGameKaaTufan comes in. We simplify your search by providing:
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li><strong className="text-foreground">Verified Downloads:</strong> Every Yono game APK on our platform is verified for safety and authenticity.</li>

@@ -5,20 +5,20 @@ import { Badge } from "@/components/ui/badge";
 import InternalLinkSection from "@/components/seo/InternalLinkSection";
 import TopSection from "@/components/home/TopSection";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonoappbazaar.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com";
 
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "YonoAppBazaar",
+  "name": "YonoGameKaaTufan",
   "url": SITE_URL,
-  "logo": `${SITE_URL}/logo2.png`
+  "logo": `${SITE_URL}/yonogamekaatufan.jpg`
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "YonoAppBazaar",
+  "name": "YonoGameKaaTufan",
   "url": SITE_URL,
   "potentialAction": {
     "@type": "SearchAction",

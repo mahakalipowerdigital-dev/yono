@@ -9,7 +9,7 @@ import InternalLinkSection from "@/components/seo/InternalLinkSection";
 export const metadata: Metadata = {
   title: "Yono APK Download Latest Version (2026) – Free & Safe",
   description:
-    "Download the latest Yono APK for Android. Get safe, fast, and free Yono APK downloads with exclusive bonuses. Updated Yono games, rummy apps, and more at YonoAppBazaar.",
+    "Download the latest Yono APK for Android. Get safe, fast, and free Yono APK downloads with exclusive bonuses. Updated Yono games, rummy apps, and more at YonoGameKaaTufan.",
   keywords: [
     "yono apk download",
     "yono apk",
@@ -26,12 +26,12 @@ const faqData = [
   {
     question: "What is Yono APK?",
     answer:
-      "Yono APK is an Android application package that lets you download and play various Yono games including rummy, teen patti, slots, and more. These APKs are available for free download from trusted sources like YonoAppBazaar.",
+      "Yono APK is an Android application package that lets you download and play various Yono games including rummy, teen patti, slots, and more. These APKs are available for free download from trusted sources like YonoGameKaaTufan.",
   },
   {
     question: "Is Yono APK safe to download?",
     answer:
-      "At YonoAppBazaar, we provide verified and scanned APK download links. However, we recommend downloading APKs only from trusted sources and enabling security settings on your Android device.",
+      "At YonoGameKaaTufan, we provide verified and scanned APK download links. However, we recommend downloading APKs only from trusted sources and enabling security settings on your Android device.",
   },
   {
     question: "How to install Yono APK on Android?",
@@ -46,7 +46,7 @@ const faqData = [
   {
     question: "Can I get bonuses with Yono APK download?",
     answer:
-      "Yes! Many Yono APKs come with exclusive sign-up bonuses, referral bonuses, and daily rewards. Check individual game pages on YonoAppBazaar for specific bonus amounts.",
+      "Yes! Many Yono APKs come with exclusive sign-up bonuses, referral bonuses, and daily rewards. Check individual game pages on YonoGameKaaTufan for specific bonus amounts.",
   },
   {
     question: "Is Yono APK available for iOS?",
@@ -78,7 +78,7 @@ export default async function YonoApkDownloadPage() {
         title="Yono APK Download Latest Version (2026) – Free & Safe"
         description="Complete guide to downloading Yono APK for Android. Safe, fast, free downloads with exclusive bonuses."
         url="/yono-apk-download"
-        image={`${process.env.NEXT_PUBLIC_SITE_URL || "https://yonoappbazaar.com"}/logo2.png`}
+        image={`${process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com"}/yonogamekaatufan.jpg`}
       />
       <script
         type="application/ld+json"
@@ -97,7 +97,7 @@ export default async function YonoApkDownloadPage() {
           </h1>
 
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-            Looking for the latest <strong>Yono APK download</strong>? You&apos;re in the right place. YonoAppBazaar provides safe, verified, and 100% free APK downloads for the best Yono games and apps available on Android.
+            Looking for the latest <strong>Yono APK download</strong>? You&apos;re in the right place. YonoGameKaaTufan provides safe, verified, and 100% free APK downloads for the best Yono games and apps available on Android.
           </p>
 
           {/* What is Yono APK */}
@@ -113,7 +113,7 @@ export default async function YonoApkDownloadPage() {
                 The term &quot;Yono&quot; has become synonymous with a new generation of mobile gaming apps that combine entertainment with earning potential. Whether you&apos;re a casual gamer looking for fun or someone who enjoys competitive card games like rummy, there&apos;s a Yono APK for everyone.
               </p>
               <p>
-                At <strong className="text-foreground">YonoAppBazaar</strong>, we curate the best gaming APKs, verify their safety, and provide direct download links so you can start playing within minutes. Our platform lists hundreds of games across multiple categories including <Link href="/yono-rummy" className="text-green-cta hover:underline">rummy</Link>, card games, slots, and <Link href="/yono-games" className="text-green-cta hover:underline">many more</Link>.
+                At <strong className="text-foreground">YonoGameKaaTufan</strong>, we curate the best gaming APKs, verify their safety, and provide direct download links so you can start playing within minutes. Our platform lists hundreds of games across multiple categories including <Link href="/yono-rummy" className="text-green-cta hover:underline">rummy</Link>, card games, slots, and <Link href="/yono-games" className="text-green-cta hover:underline">many more</Link>.
               </p>
             </div>
           </section>
@@ -127,7 +127,7 @@ export default async function YonoApkDownloadPage() {
               {[
                 { icon: "🎁", title: "Sign-Up Bonuses", desc: "Get free bonus cash when you register. Many Yono apps offer ₹50 to ₹500 welcome bonuses." },
                 { icon: "💰", title: "Real Cash Winnings", desc: "Play games and win real money. Withdraw your winnings directly to your bank account or UPI." },
-                { icon: "🛡️", title: "Safe & Verified", desc: "All APKs on YonoAppBazaar are scanned and verified. Download with confidence from trusted sources." },
+                { icon: "🛡️", title: "Safe & Verified", desc: "All APKs on YonoGameKaaTufan are scanned and verified. Download with confidence from trusted sources." },
                 { icon: "🔄", title: "Regular Updates", desc: "We update our game listings daily. Always get access to the latest versions with newest features." },
                 { icon: "📱", title: "Android Compatible", desc: "Works on all Android devices running Android 5.0 and above. Optimized for smooth performance." },
                 { icon: "🤝", title: "Referral Rewards", desc: "Earn extra cash by referring friends. Most Yono apps offer generous referral bonus programs." },
@@ -151,7 +151,7 @@ export default async function YonoApkDownloadPage() {
             <div className="bg-card border border-border rounded-2xl p-6">
               <ol className="space-y-4">
                 {[
-                  "Visit YonoAppBazaar and browse our collection of Yono APK games or use the search bar to find a specific game.",
+                  "Visit YonoGameKaaTufan and browse our collection of Yono APK games or use the search bar to find a specific game.",
                   "Click on the game you want to download to open its detail page with full description, screenshots, and bonus information.",
                   "Tap the green \"Download APK\" button to start downloading the latest version of the Yono APK file.",
                   "Before installing, go to your Android Settings → Security → Enable \"Install from Unknown Sources\" to allow APK installation.",
@@ -176,13 +176,13 @@ export default async function YonoApkDownloadPage() {
             </h2>
             <div className="bg-card border border-border rounded-2xl p-6 space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Safety is a top priority at YonoAppBazaar. We understand that downloading APKs from the internet can be risky, which is why we take extra precautions to ensure every APK listed on our platform is safe and verified.
+                Safety is a top priority at YonoGameKaaTufan. We understand that downloading APKs from the internet can be risky, which is why we take extra precautions to ensure every APK listed on our platform is safe and verified.
               </p>
               <p>
                 However, it&apos;s important to remember that all third-party APK downloads carry some level of risk. We strongly recommend:
               </p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>Only downloading APKs from trusted platforms like YonoAppBazaar</li>
+                <li>Only downloading APKs from trusted platforms like YonoGameKaaTufan</li>
                 <li>Keeping your Android device&apos;s security settings up to date</li>
                 <li>Reading user reviews and checking ratings before downloading</li>
                 <li>Never sharing your banking or personal login credentials within any app</li>

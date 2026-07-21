@@ -10,11 +10,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-bold text-xl text-white mb-3" style={{ fontFamily: "var(--font-logo)" }}>
-              <Image src="/logo2.png" alt="YonoAppBazaar Logo" width={32} height={32} className="h-7 w-auto object-contain" />
-              YonoAppBazaar
+              <Image src="/yonogamekaatufan.jpg" alt="YonoGameKaaTufan Logo" width={32} height={32} className="h-7 w-auto object-contain" />
+              YonoGameKaaTufan
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed mt-4">
-              YonoAppBazaar is your trusted platform to download the latest APK games and Yono apps. Safe, fast, and free downloads with exclusive bonuses.
+              YonoGameKaaTufan is your trusted platform to download the latest APK games and Yono apps. Safe, fast, and free downloads with exclusive bonuses.
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export default function Footer() {
         <Separator className="my-8 bg-white/10" />
 
         <div className="text-center text-sm text-gray-500">
-          <p>© {new Date().getFullYear()} YonoAppBazaar.com. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} yonogamekaatufan.com. All rights reserved.</p>
           <p className="mt-1 text-xs">
             Disclaimer: This website is for informational purposes only. We do not promote gambling.
             Please check local laws before downloading any application.

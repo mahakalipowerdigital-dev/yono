@@ -169,8 +169,8 @@ async function seed() {
     console.log(`Seeded ${games.length} games`);
 
     // Seed admin
-    await Admin.create({ email: 'admin@yonoappbazaar.com', password: 'admin123', name: 'Admin' });
-    console.log('Seeded admin: admin@yonoappbazaar.com / admin123');
+    await Admin.create({ email: 'admin@yonogamekaatufan.com', password: 'admin123', name: 'Admin' });
+    console.log('Seeded admin: admin@yonogamekaatufan.com / admin123');
 
     console.log('\n✅ Seed complete!');
     process.exit(0);
