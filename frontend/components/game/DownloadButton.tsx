@@ -36,7 +36,6 @@ export default function DownloadButton({
       }
     } catch (err: any) {
       const msg = err.message || "Could not connect. Please try again.";
-      // Special case for missing links that caused backend failures
       if (msg.includes("Game not found")) {
         setError("Game no longer available.");
       } else {
@@ -50,27 +49,21 @@ export default function DownloadButton({
 
   if (isComingSoon) {
     return (
-      <div className="flex flex-col items-center gap-4 w-full">
+      <div className="flex flex-col items-center gap-3 w-full">
         <button
           disabled
           className={`
-            bg-gradient-to-r from-slate-700 to-slate-800 text-slate-400 font-bold rounded-xl
-            cursor-not-allowed flex items-center justify-center gap-2 border border-slate-600/50 shadow-md
-            ${isLarge ? "w-full max-w-sm py-4 px-8 text-lg" : "py-2 px-6 text-sm"}
+            bg-gray-400 text-white font-bold rounded-lg
+            cursor-not-allowed flex items-center justify-center gap-2
+            ${isLarge ? "w-full max-w-sm py-3 px-6 text-base" : "py-2 px-5 text-xs"}
           `}
           id={`download-btn-${slug}`}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width={isLarge ? 24 : 18} height={isLarge ? 24 : 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="animate-pulse">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-            <line x1="16" x2="16" y1="2" y2="6" />
-            <line x1="8" x2="8" y1="2" y2="6" />
-            <line x1="3" x2="21" y1="10" y2="10" />
-          </svg>
           COMING SOON
         </button>
         {releaseDate && (
           <div className="w-full flex flex-col items-center">
-            <span className="text-xs text-muted-foreground font-semibold mb-2 tracking-widest uppercase">Launching In</span>
+            <span className="text-[10px] text-gray-500 font-semibold mb-1 uppercase tracking-wider">Launching In</span>
             <CountdownTimer targetDate={releaseDate} size={isLarge ? "md" : "sm"} />
           </div>
         )}
@@ -79,27 +72,21 @@ export default function DownloadButton({
   }
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      {bonus && isLarge && (
-        <div className="flex items-center gap-2 text-gold font-semibold text-sm animate-pulse">
-          <span>🎁</span>
-          <span>Get {bonus}!</span>
-        </div>
-      )}
+    <div className="flex flex-col items-center gap-1.5">
       <button
         onClick={handleDownload}
         disabled={loading}
         className={`
-          btn-download-pulse bg-green-cta hover:bg-green-cta-hover text-white font-bold rounded-xl
+          bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg
           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
-          flex items-center justify-center gap-2 shadow-lg hover:shadow-xl
-          ${isLarge ? "w-full max-w-sm py-4 px-8 text-lg" : "py-2 px-6 text-sm"}
+          flex items-center justify-center gap-2 shadow-md hover:shadow-lg
+          ${isLarge ? "w-full max-w-sm py-3 px-6 text-base" : "py-2 px-5 text-xs"}
         `}
         id={`download-btn-${slug}`}
       >
         {loading ? (
           <span className="flex items-center gap-2">
-            <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24" fill="none">
+            <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
             </svg>
@@ -107,17 +94,17 @@ export default function DownloadButton({
           </span>
         ) : (
           <>
-            <svg xmlns="http://www.w3.org/2000/svg" width={isLarge ? 24 : 18} height={isLarge ? 24 : 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg xmlns="http://www.w3.org/2000/svg" width={isLarge ? 20 : 14} height={isLarge ? 20 : 14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" x2="12" y1="15" y2="3" />
             </svg>
-            DOWNLOAD NOW
+            DOWNLOAD
           </>
         )}
       </button>
       {error && (
-        <p className="text-xs text-red-400 mt-1">{error}</p>
+        <p className="text-[10px] text-red-500 mt-0.5">{error}</p>
       )}
     </div>
   );

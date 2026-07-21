@@ -1,8 +1,5 @@
-import Link from "next/link";
 import HomeGameSection from "@/components/home/HomeGameSection";
-import { getGames, getCategories } from "@/lib/api";
-import { Badge } from "@/components/ui/badge";
-import InternalLinkSection from "@/components/seo/InternalLinkSection";
+import { getGames } from "@/lib/api";
 import TopSection from "@/components/home/TopSection";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com";
@@ -39,7 +36,6 @@ export default async function HomePage() {
     allGames = allRes.games;
     newGames = newRes.games;
   } catch {
-    // Fallback: show empty state if API is down
     allGames = [];
     newGames = [];
   }
@@ -54,28 +50,23 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
-      <div className="container-main py-8">
-        {/* Top Section: Banner, Podium, Telegram */}
-        {allGames.length > 0 && (
-          <TopSection topGames={allGames.slice(0, 3)} />
-        )}
+      <div className="container-main py-4">
+        {/* Top Section: Hero, Search, Dynamic Banners */}
+        <TopSection topGames={allGames.slice(0, 2)} />
 
-        {/* Filterable Games Section */}
+        {/* Games Grid */}
         {allGames.length > 0 && (
           <HomeGameSection allGames={allGames} newGames={newGames} />
         )}
 
-        {/* Internal Links to SEO Pages */}
-        <InternalLinkSection />
-
         {/* Empty state */}
         {allGames.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-6xl mb-4">🎮</p>
-            <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+          <div className="text-center py-16">
+            <p className="text-5xl mb-3">🎮</p>
+            <h2 className="text-xl font-bold mb-2 text-gray-700" style={{ fontFamily: "var(--font-heading)" }}>
               Coming Soon
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-gray-500 text-sm">
               We are adding new games and apps. Please check back later!
             </p>
           </div>

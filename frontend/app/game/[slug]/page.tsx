@@ -2,8 +2,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGame, getGames } from "@/lib/api";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import DownloadButton from "@/components/game/DownloadButton";
 import FAQSection from "@/components/game/FAQSection";
 import GameCard from "@/components/game/GameCard";
@@ -35,8 +33,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 function StarRating({ rating }: { rating: number }) {
   return (
     <div className="flex items-center gap-1">
-      <span className="stars-display text-lg">{"★".repeat(Math.floor(rating))}{"☆".repeat(5 - Math.floor(rating))}</span>
-      <span className="text-sm text-muted-foreground">({rating})</span>
+      <span className="stars-display text-base">{"★".repeat(Math.floor(rating))}{"☆".repeat(5 - Math.floor(rating))}</span>
+      <span className="text-xs text-gray-500">({rating})</span>
     </div>
   );
 }
@@ -44,7 +42,6 @@ function StarRating({ rating }: { rating: number }) {
 export default async function GamePage({ params }: PageProps) {
   const { slug } = await params;
   let game: any, related: any[] = [];
-  let trending: any[] = [];
   let latest: any[] = [];
 
   try {
@@ -52,16 +49,11 @@ export default async function GamePage({ params }: PageProps) {
     game = data.game;
     related = data.related || [];
 
-    // Fetch trending and latest for internal linking
     try {
-      const [trendingRes, latestRes] = await Promise.all([
-        getGames({ trending: "true", limit: 4 }),
-        getGames({ sort: "-createdAt", limit: 4 })
-      ]);
-      trending = trendingRes.games || [];
+      const latestRes = await getGames({ sort: "-createdAt", limit: 5 });
       latest = latestRes.games || [];
-    } catch (e) {
-      // Ignore if fetch fails, they are just sidebars
+    } catch {
+      // Ignore
     }
   } catch {
     notFound();
@@ -99,152 +91,169 @@ export default async function GamePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }}
       />
-      <div className="container-main py-6 pb-24 md:pb-6">
-        {/* Breadcrumb with Schema */}
-        <Breadcrumb items={[
-          { label: game.category.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase()), href: `/category/${game.category}` },
-          { label: game.title },
-        ]} />
+      <div className="container-main py-4 pb-24 md:pb-6">
+        {/* Search Bar at the top */}
+        <div className="mb-4">
+          <form action="/search" method="GET" className="flex">
+            <input
+              type="text"
+              name="q"
+              placeholder="Yono App Search"
+              className="flex-1 px-4 py-2 bg-white border-2 border-gray-300 rounded-l-md text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-green-600"
+            />
+            <button type="submit" className="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-r-md transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" />
+              </svg>
+            </button>
+          </form>
+        </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Left Column - Main Content */}
-          <div className="md:col-span-2 space-y-6">
-            
-            {/* Top Banners (Promoted/Trending) */}
-            {trending && trending.length > 0 && (
-              <div className="space-y-3">
-                {trending.slice(0, 3).map((g) => (
-                  <div key={g._id || g.slug} className="relative overflow-hidden bg-gradient-to-r from-card to-card/50 rounded-2xl border border-border p-4 flex items-center shadow-sm hover:shadow-md transition-all group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
-                    <Link href={`/game/${g.slug}`} className="shrink-0 mr-4 relative z-10">
+        {/* Dynamic Game Banners */}
+        {latest && latest.length >= 2 && (
+          <div className="space-y-2 mb-4">
+            {latest.slice(0, 2).map((g) => (
+              <div key={g._id || g.slug} className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+                <div className="flex items-center p-3 gap-3">
+                  <Link href={`/game/${g.slug}`} className="shrink-0">
+                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border border-gray-200">
                       {g.logo ? (
-                        <img src={g.logo} alt={g.title} className="w-16 h-16 rounded-2xl object-cover shadow-sm ring-2 ring-border/50 group-hover:ring-green-cta transition-all" />
+                        <img src={g.logo} alt={g.title} className="w-full h-full object-cover" />
                       ) : (
-                        <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center text-2xl shadow-sm ring-2 ring-border/50">🎮</div>
+                        <div className="w-full h-full flex items-center justify-center text-3xl bg-gray-100">🎮</div>
                       )}
-                    </Link>
-                    <div className="flex-1 min-w-0 relative z-10">
-                      <h3 className="font-bold text-red-500 group-hover:text-red-400 text-lg md:text-xl leading-tight truncate transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                        <Link href={`/game/${g.slug}`}>{g.title} APK Download</Link>
+                    </div>
+                  </Link>
+                  <div className="flex-1 min-w-0">
+                    <Link href={`/game/${g.slug}`}>
+                      <h3 className="text-sm md:text-lg font-black text-red-700 leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                        {g.title} Best Yono Game&apos;s 2025
                       </h3>
-                      <p className="text-sm text-muted-foreground font-medium mt-1 truncate flex items-center gap-1">
-                        <span className="text-yellow-500">🎁</span> BIND करते ही मिलेगा
-                      </p>
-                      <p className="text-sm font-bold mt-1 text-foreground flex items-center gap-1">
-                        Withdrawal <span className="bg-green-cta/10 text-green-cta px-1.5 py-0.5 rounded text-xs">₹100</span>
-                      </p>
-                    </div>
-                    <div className="hidden sm:block ml-4 shrink-0 relative z-10">
-                      <Link href={`/game/${g.slug}`} className="bg-gradient-to-b from-red-500 to-red-700 hover:from-red-400 hover:to-red-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-[0_0_15px_rgba(239,68,68,0.3)] inline-flex items-center gap-2 transition-all transform hover:scale-105">
-                        <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                        DOWNLOAD
-                      </Link>
-                    </div>
+                    </Link>
+                    <p className="text-[10px] md:text-xs text-green-700 font-medium mt-0.5">📱मोबाइल से BIND करते ही मिलेगा</p>
+                    {g.bonus && <p className="text-[10px] md:text-xs text-green-700">{g.bonus}</p>}
+                    <p className="text-xs md:text-base font-black text-gray-800 mt-0.5">Minimum Withdrawal ₹100</p>
                   </div>
-                ))}
+                  <div className="shrink-0 hidden sm:block">
+                    <Link href={`/game/${g.slug}`} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-bold text-xs flex items-center gap-2 transition-colors shadow-md">
+                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                      DOWNLOAD
+                    </Link>
+                  </div>
+                </div>
               </div>
-            )}
-            {/* Main Game Header Redesign - Premium Look */}
-            <div className="relative rounded-3xl p-[1px] bg-gradient-to-b from-green-cta/30 to-border shadow-lg overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-cta/5 to-transparent" />
-              <div className="relative bg-card rounded-3xl p-6 lg:p-8 h-full">
-                <div className="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left">
-                  
-                  {/* Left Side: Logo & Rating */}
-                  <div className="flex flex-col items-center gap-4 shrink-0">
-                    <div className="w-36 h-36 rounded-3xl bg-gradient-to-br from-green-cta/20 to-gold/20 flex items-center justify-center overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/10 relative group">
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                      {game.logo ? (
-                        <img src={game.logo} alt={game.title} className="w-full h-full object-cover rounded-3xl transform group-hover:scale-105 transition-transform duration-500" />
-                      ) : (
-                        <span className="text-7xl">🎮</span>
-                      )}
-                    </div>
-                    
-                    <div className="bg-background/50 backdrop-blur-sm border border-border/50 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm">
-                      <div className="flex text-yellow-400 text-sm">
-                        ★★★★<span className="text-yellow-400/30">★</span>
-                      </div>
-                      <div className="text-xs font-bold text-foreground">
-                        {game.rating || "4.5"}
-                      </div>
-                    </div>
+            ))}
+          </div>
+        )}
+
+        <div className="grid md:grid-cols-[1fr_280px] gap-6">
+          {/* Left Column - Main Content */}
+          <div className="space-y-5">
+            {/* Breadcrumb */}
+            <Breadcrumb items={[
+              { label: "All Yono App List", href: "/search" },
+              { label: game.title },
+            ]} />
+
+            {/* Game Title */}
+            <div>
+              <h1 className="text-2xl md:text-3xl font-black text-gray-800 leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                {game.title} APK Download {game.bonus ? `& Get ${game.bonus}` : ""}
+              </h1>
+              <p className="text-orange-500 text-sm font-medium mt-1">Latest</p>
+            </div>
+
+            {/* Tag Pills */}
+            <div className="flex flex-wrap gap-2">
+              <Link href="/search" className="bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded hover:bg-green-800 transition-colors">
+                All Yono App List
+              </Link>
+              <Link href="/search" className="bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded hover:bg-green-800 transition-colors">
+                Latest New Games
+              </Link>
+              <Link href={`/category/${game.category}`} className="bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded hover:bg-green-800 transition-colors capitalize">
+                {game.category.replace(/-/g, " ")}
+              </Link>
+            </div>
+
+            {/* Game Info Card */}
+            <div className="bg-white rounded-lg border border-gray-200 p-4">
+              <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
+                {/* Game Logo */}
+                <div className="shrink-0">
+                  <div className="w-28 h-28 rounded-xl overflow-hidden border border-gray-200">
+                    {game.logo ? (
+                      <img src={game.logo} alt={game.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-5xl bg-gray-100">🎮</div>
+                    )}
                   </div>
+                  {/* Download Button below logo */}
+                  <div className="mt-3">
+                    <DownloadButton slug={game.slug} bonus={game.bonus} size="sm" isComingSoon={game.isComingSoon} releaseDate={game.releaseDate} />
+                  </div>
+                  {/* Rating */}
+                  <div className="flex items-center gap-2 mt-2">
+                    <StarRating rating={game.rating || 4.5} />
+                  </div>
+                  <p className="text-[10px] text-gray-400 mt-0.5">Votes: {formatDownloads(game.downloads || 1000)}</p>
+                </div>
 
-                  {/* Right Side: Info & Actions */}
-                  <div className="flex-1 space-y-5 w-full">
-                    
+                {/* Game Details Grid */}
+                <div className="flex-1 w-full">
+                  <h3 className="font-bold text-gray-800 text-sm mb-3">{game.title}</h3>
+                  <div className="grid grid-cols-3 gap-y-3 text-xs">
                     <div>
-                      <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-3">
-                        {game.isNewGame && (
-                          <Badge className="bg-green-cta/10 text-green-cta hover:bg-green-cta/20 border-0 rounded-full font-semibold uppercase text-[10px] tracking-wider px-3 py-1">New</Badge>
-                        )}
-                        <Badge className="bg-gold/10 text-gold hover:bg-gold/20 border-0 rounded-full font-semibold uppercase text-[10px] tracking-wider px-3 py-1">Verified ✅</Badge>
-                        <Link href={`/category/${game.category}`}>
-                          <Badge className="bg-blue-500/10 text-blue-500 hover:bg-blue-500/20 border-0 rounded-full font-semibold uppercase text-[10px] tracking-wider px-3 py-1 capitalize">{game.category.replace(/-/g, " ")}</Badge>
-                        </Link>
-                      </div>
-                      
-                      <h1 className="text-3xl md:text-4xl font-extrabold leading-tight text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
-                        {game.title} <span className="text-green-cta text-2xl md:text-3xl">APK</span>
-                      </h1>
-                      
-                      {game.bonus && (
-                        <p className="text-gold font-bold text-lg mt-1 flex items-center justify-center md:justify-start gap-1">
-                          <span>🎁</span> Upto {game.bonus} Bonus Free
-                        </p>
-                      )}
+                      <div className="font-bold text-gray-700">Updated</div>
+                      <div className="text-orange-500">Today</div>
                     </div>
-
-                    <div className="w-full max-w-xs mx-auto md:mx-0">
-                      <DownloadButton slug={game.slug} bonus={game.bonus} size="lg" isComingSoon={game.isComingSoon} releaseDate={game.releaseDate} />
+                    <div>
+                      <div className="font-bold text-gray-700">Size</div>
+                      <div className="text-gray-500">{game.size || "40.MB"}</div>
                     </div>
-
-                    {/* Premium Info Cards */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4 border-t border-border/30">
-                      <div className="bg-background/50 rounded-xl p-3 border border-border/50 text-center md:text-left">
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold mb-1">Updated</div>
-                        <div className="text-sm font-bold text-foreground">Today</div>
-                      </div>
-                      <div className="bg-background/50 rounded-xl p-3 border border-border/50 text-center md:text-left">
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold mb-1">Size</div>
-                        <div className="text-sm font-bold text-foreground">{game.size || "40MB"}</div>
-                      </div>
-                      <div className="bg-background/50 rounded-xl p-3 border border-border/50 text-center md:text-left">
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold mb-1">Version</div>
-                        <div className="text-sm font-bold text-foreground">{game.version || "Latest"}</div>
-                      </div>
-                      <div className="bg-background/50 rounded-xl p-3 border border-border/50 text-center md:text-left">
-                        <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold mb-1">Downloads</div>
-                        <div className="text-sm font-bold text-foreground">{formatDownloads(game.downloads || 1000000)}</div>
-                      </div>
+                    <div>
+                      <div className="font-bold text-gray-700">Version</div>
+                      <div className="text-gray-500">{game.version || "Latest"}</div>
+                    </div>
+                    <div>
+                      <div className="font-bold text-gray-700">Requirements</div>
+                      <div className="text-gray-500">Android</div>
+                    </div>
+                    <div>
+                      <div className="font-bold text-gray-700">Downloads</div>
+                      <div className="text-gray-500">{formatDownloads(game.downloads || 1000000)}</div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Description (Blog Area) */}
+            {/* Description */}
             {game.description && (
-              <div className="bg-card rounded-3xl border border-border p-6 lg:p-8 shadow-sm">
-                <h2 className="text-2xl font-bold mb-6 border-b border-border/50 pb-3 text-foreground flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
-                  <span className="text-green-cta">📖</span> Description
+              <div className="bg-white rounded-lg border border-gray-200 p-5">
+                <h2 className="text-lg font-bold text-gray-700 mb-1 uppercase tracking-wide" style={{ fontFamily: "var(--font-heading)" }}>
+                  Description
                 </h2>
+                <div className="w-12 h-1 bg-green-700 mb-4"></div>
                 <div
-                  className="prose prose-sm md:prose-base max-w-none text-muted-foreground prose-headings:text-foreground prose-headings:font-bold prose-a:text-green-cta hover:prose-a:text-green-cta-hover"
+                  className="prose prose-sm max-w-none text-gray-600 prose-headings:text-gray-800 prose-headings:font-bold prose-a:text-blue-600"
                   dangerouslySetInnerHTML={{ __html: game.description }}
                 />
+
+                {/* Action Buttons in description */}
+                <div className="flex flex-wrap gap-3 mt-6">
+                  <DownloadButton slug={game.slug} bonus={game.bonus} size="lg" isComingSoon={game.isComingSoon} releaseDate={game.releaseDate} />
+                </div>
               </div>
             )}
 
             {/* How To Download */}
             {game.howToDownload && (
-              <div className="bg-gradient-to-br from-card to-card/50 rounded-2xl border border-green-cta/20 p-6 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-green-cta/5 rounded-bl-full -z-10" />
-                <h2 className="text-xl font-bold mb-6 flex items-center gap-2 text-foreground" style={{ fontFamily: "var(--font-heading)" }}>
-                  <span className="bg-green-cta/10 text-green-cta p-2 rounded-lg inline-flex">📲</span>
-                  How To Download & Install
+              <div className="bg-white rounded-lg border border-gray-200 p-5">
+                <h2 className="text-lg font-bold text-gray-700 mb-1" style={{ fontFamily: "var(--font-heading)" }}>
+                  How To Download {game.title} APK
                 </h2>
+                <div className="w-12 h-1 bg-green-700 mb-4"></div>
                 <div
                   className="how-to-download-steps"
                   dangerouslySetInnerHTML={{ __html: game.howToDownload }}
@@ -254,9 +263,9 @@ export default async function GamePage({ params }: PageProps) {
 
             {/* Screenshots */}
             {game.screenshots && game.screenshots.length > 0 && (
-              <div className="bg-card rounded-2xl border border-border p-6">
-                <h2 className="text-lg font-bold mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                  📸 Screenshots
+              <div className="bg-white rounded-lg border border-gray-200 p-5">
+                <h2 className="text-base font-bold text-gray-700 mb-3" style={{ fontFamily: "var(--font-heading)" }}>
+                  Screenshots
                 </h2>
                 <div className="flex gap-3 overflow-x-auto pb-2">
                   {game.screenshots.map((url: string, i: number) => (
@@ -264,7 +273,7 @@ export default async function GamePage({ params }: PageProps) {
                       key={i}
                       src={url}
                       alt={`${game.title} screenshot ${i + 1}`}
-                      className="w-48 h-auto rounded-lg border border-border flex-shrink-0"
+                      className="w-40 h-auto rounded-lg border border-gray-200 flex-shrink-0"
                       loading="lazy"
                     />
                   ))}
@@ -273,79 +282,82 @@ export default async function GamePage({ params }: PageProps) {
             )}
 
             {/* FAQ */}
-            <div className="bg-card rounded-2xl border border-border p-6">
+            <div className="bg-white rounded-lg border border-gray-200 p-5">
               <FAQSection faq={game.faq} gameTitle={game.title} />
             </div>
 
+            {/* Related Apps */}
+            {related && related.length > 0 && (
+              <div className="bg-white rounded-lg border border-gray-200 p-5">
+                <h2 className="text-lg font-bold text-gray-700 mb-1 uppercase tracking-wide" style={{ fontFamily: "var(--font-heading)" }}>
+                  Related Apps
+                </h2>
+                <div className="w-12 h-1 bg-green-700 mb-4"></div>
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                  {related.slice(0, 5).map((g) => (
+                    <GameCard key={g._id || g.slug} game={g} />
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Tags */}
             {game.tags && game.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {game.tags.map((tag: string) => (
-                  <Link key={tag} href={`/tag/${tag}`}>
-                    <Badge variant="secondary" className="hover:bg-green-cta/10 transition-colors cursor-pointer">
-                      #{tag}
-                    </Badge>
-                  </Link>
-                ))}
+              <div className="bg-white rounded-lg border border-gray-200 p-5">
+                <h2 className="text-lg font-bold text-gray-700 mb-1 uppercase tracking-wide" style={{ fontFamily: "var(--font-heading)" }}>
+                  Tags
+                </h2>
+                <div className="w-12 h-1 bg-green-700 mb-4"></div>
+                <div className="flex flex-wrap gap-2">
+                  {game.tags.map((tag: string) => (
+                    <Link key={tag} href={`/tag/${tag}`} className="bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded hover:bg-green-800 transition-colors">
+                      {tag}
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
-          {/* Right Column - Sidebar */}
-          <div className="space-y-6">
-            {/* Quick Download Card */}
-            <div className="bg-card rounded-2xl border border-border p-6 sticky top-20 hidden md:block">
-              <h3 className="font-bold mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                Quick Download
-              </h3>
-              <DownloadButton slug={game.slug} bonus={game.bonus} size="lg" isComingSoon={game.isComingSoon} releaseDate={game.releaseDate} />
-
-              <Separator className="my-4" />
-
-              <div className="text-xs text-muted-foreground space-y-1">
-                <p>✅ 100% Safe & Verified</p>
-                <p>✅ Free Download</p>
-                <p>✅ Latest Version</p>
-              </div>
+          {/* Right Column - Sidebar (hidden on mobile, shows on md+) */}
+          <div className="hidden md:block space-y-5">
+            {/* Sidebar Search */}
+            <div className="bg-white rounded-lg border border-gray-200 p-4">
+              <form action="/search" method="GET" className="flex">
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="Search..."
+                  className="flex-1 px-3 py-2 bg-gray-50 border border-gray-300 rounded-l text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-green-600"
+                />
+                <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-r text-xs font-bold transition-colors">
+                  Search
+                </button>
+              </form>
             </div>
 
-            {/* Related Games */}
-            {related && related.length > 0 && (
-              <div>
-                <h3 className="font-bold mb-4 text-lg" style={{ fontFamily: "var(--font-heading)" }}>
-                  🎮 More {game.category.replace(/-/g, " ")} Games
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-1 gap-3">
-                  {related.slice(0, 4).map((g) => (
-                    <GameCard key={g._id || g.slug} game={g} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Trending Games */}
-            {trending && trending.length > 0 && (
-              <div className="mt-8">
-                <h3 className="font-bold mb-4 text-lg" style={{ fontFamily: "var(--font-heading)" }}>
-                  🔥 Trending APK Apps
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-1 gap-3">
-                  {trending.map((g) => (
-                    <GameCard key={g._id || g.slug} game={g} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Latest Downloads */}
+            {/* Recent Posts */}
             {latest && latest.length > 0 && (
-              <div className="mt-8">
-                <h3 className="font-bold mb-4 text-lg" style={{ fontFamily: "var(--font-heading)" }}>
-                  🆕 Latest Downloads
+              <div className="bg-white rounded-lg border border-gray-200 p-4">
+                <h3 className="font-bold text-gray-700 text-sm mb-3 uppercase tracking-wide">
+                  Recent Posts
                 </h3>
-                <div className="grid grid-cols-2 md:grid-cols-1 gap-3">
+                <div className="space-y-3">
                   {latest.map((g) => (
-                    <GameCard key={g._id || g.slug} game={g} />
+                    <Link key={g._id || g.slug} href={`/game/${g.slug}`} className="flex items-start gap-3 group">
+                      <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200">
+                        {g.logo ? (
+                          <img src={g.logo} alt={g.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-xl bg-gray-100">🎮</div>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-semibold text-gray-700 group-hover:text-green-700 transition-colors leading-tight line-clamp-2">
+                          {g.title} Download & Get {g.bonus || "Bonus Free"}
+                        </p>
+                      </div>
+                    </Link>
                   ))}
                 </div>
               </div>

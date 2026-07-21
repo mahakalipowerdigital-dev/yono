@@ -72,7 +72,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${poppins.variable} ${outfit.variable} ${righteous.variable}`}>
-      <body className="min-h-screen flex flex-col antialiased">
+      <body className="min-h-screen flex flex-col antialiased bg-[#e9ecf1]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

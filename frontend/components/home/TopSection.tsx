@@ -1,123 +1,116 @@
 import Link from 'next/link';
 import type { Game } from '@/lib/types';
-import { Crown, Send } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 
-export default function TopSection({ topGames }: { topGames: Game[] }) {
+export default function TopSection({ topGames = [] }: { topGames?: Game[] }) {
   const game1 = topGames[0];
   const game2 = topGames[1];
-  const game3 = topGames[2];
 
   return (
-    <div className="w-full space-y-6 mb-10 mt-6">
-      {/* 1. Simple Disclaimer Banner */}
-      <div className="rounded-xl overflow-hidden bg-gradient-to-r from-yellow-700 via-yellow-600 to-yellow-800 text-white p-6 flex flex-col items-center justify-center text-center relative border-2 border-yellow-500/50 shadow-lg shadow-yellow-900/20">
-        <div className="absolute top-0 right-0 bg-red-600 text-white text-[10px] md:text-xs font-bold px-3 py-1 rounded-bl-lg">
-          18+ ONLY
-        </div>
-        <Badge variant="outline" className="mb-2 bg-black/40 text-yellow-300 border-yellow-500/50 text-[10px] md:text-xs px-4 py-1">
-          YonoGameKaaTufan Informs You
-        </Badge>
-        <h2 className="text-lg md:text-2xl font-black uppercase tracking-wider mb-2 text-yellow-100 drop-shadow-md">
-          India's Top Games Download Platform
-        </h2>
-        <p className="text-[10px] md:text-xs text-yellow-100/80 max-w-2xl font-medium leading-relaxed">
-          The apps listed on YonoGameKaaTufan are not operated by us. These apps involve financial risk and can be addictive. Please play at your own risk.
+    <div className="w-full space-y-4 mb-6">
+      {/* Hero Section with dark blue gradient */}
+      <div className="bg-gradient-to-b from-[#2c3e50] via-[#34495e] to-[#3d566e] rounded-lg p-6 md:p-8 text-center">
+        <h1 className="text-2xl md:text-3xl font-black text-white" style={{ fontFamily: "var(--font-heading)" }}>
+          YonoGameKaaTufan
+        </h1>
+        <p className="text-xs md:text-sm text-blue-200 mt-2 font-medium">
+          Download & Install All Yono Games, All Yono App, Yono Rummy App
         </p>
+        <p className="text-xs text-blue-300 font-medium mt-1">
+          <Link href="/search" className="hover:underline">Yono All Games</Link>
+          {" | "}
+          <Link href="/search" className="hover:underline">Yono All App</Link>
+        </p>
+
+        {/* Search Bar */}
+        <div className="max-w-lg mx-auto mt-5">
+          <form action="/search" method="GET" className="flex">
+            <input
+              type="text"
+              name="q"
+              placeholder="Yono Games App search"
+              className="flex-1 px-4 py-2.5 bg-white border-2 border-gray-300 rounded-l-md text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-green-600"
+            />
+            <button
+              type="submit"
+              className="bg-green-700 hover:bg-green-800 text-white px-5 py-2.5 rounded-r-md transition-colors flex items-center"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" x2="16.65" y1="21" y2="16.65" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        {/* Telegram Join Button */}
+        <div className="mt-4">
+          <Link href="https://t.me/+-g4nKzzWKn9mZjk1" target="_blank" className="inline-block">
+            <div className="bg-green-700 hover:bg-green-800 rounded-full flex items-center justify-center gap-2 py-2 px-6 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+              <span className="text-white text-xs font-bold">Join Telegram</span>
+            </div>
+          </Link>
+        </div>
       </div>
 
-      {/* 2. Top 3 Podium */}
-      {(game1 || game2 || game3) && (
-        <div className="flex justify-center items-end gap-1 md:gap-4 pt-16 pb-4 h-64 md:h-72">
-          {/* Rank 2 (Left) */}
-          <PodiumCard game={game2} rank={2} color="silver" height="h-[80%]" />
-          
-          {/* Rank 1 (Center) */}
-          <PodiumCard game={game1} rank={1} color="gold" height="h-full" />
-          
-          {/* Rank 3 (Right) */}
-          <PodiumCard game={game3} rank={3} color="bronze" height="h-[70%]" />
-        </div>
+      {/* Dynamic Game Banners - White BG, showing first 2 games */}
+      {game1 && (
+        <GameBanner game={game1} />
       )}
-
-      {/* 3. Telegram Banner */}
-      <Link href="https://t.me/+-g4nKzzWKn9mZjk1" target="_blank" className="block">
-        <div className="bg-white rounded-xl p-3 md:p-4 flex items-center justify-between shadow-md hover:shadow-lg transition-shadow border border-slate-200">
-          <div className="flex items-center gap-3">
-            <div className="bg-[#0088cc] p-2 md:p-3 rounded-full text-white">
-              <Send className="w-5 h-5 md:w-6 md:h-6 ml-[-2px] mt-[2px]" />
-            </div>
-            <span className="text-[#0088cc] font-bold text-sm md:text-xl">Join Our Telegram Channel</span>
-          </div>
-          <div className="bg-[#0088cc] text-white px-4 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-[#0077b3] transition-colors text-sm md:text-base">
-            <Send size={16} /> Join Now
-          </div>
-        </div>
-      </Link>
+      {game2 && (
+        <GameBanner game={game2} />
+      )}
     </div>
   );
 }
 
-function PodiumCard({ game, rank, color, height }: { game?: Game, rank: number, color: string, height: string }) {
-  if (!game) {
-    return <div className={`w-1/3 max-w-[160px] ${height} opacity-0`}></div>; // Placeholder to keep spacing
-  }
-  
-  const colors = {
-    gold: {
-      bg: "bg-gradient-to-t from-red-600 to-red-400",
-      border: "border-red-500",
-      crown: "text-yellow-400 fill-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.8)]",
-      ribbon: "bg-gradient-to-r from-yellow-500 via-yellow-300 to-yellow-500 text-yellow-900"
-    },
-    silver: {
-      bg: "bg-gradient-to-t from-slate-500 to-slate-300",
-      border: "border-slate-400",
-      crown: "text-slate-200 fill-slate-200 drop-shadow-[0_0_8px_rgba(226,232,240,0.8)]",
-      ribbon: "bg-gradient-to-r from-slate-300 via-white to-slate-300 text-slate-800"
-    },
-    bronze: {
-      bg: "bg-gradient-to-t from-orange-600 to-orange-400",
-      border: "border-orange-500",
-      crown: "text-orange-300 fill-orange-300 drop-shadow-[0_0_8px_rgba(253,186,116,0.8)]",
-      ribbon: "bg-gradient-to-r from-orange-400 via-orange-200 to-orange-400 text-orange-950"
-    }
-  }[color as "gold" | "silver" | "bronze"];
-
+function GameBanner({ game }: { game: Game }) {
   return (
-    <div className={`relative flex flex-col items-center w-1/3 max-w-[160px] ${height} ${colors.bg} rounded-t-lg shadow-xl justify-end pb-4 border-t-2 ${colors.border}`}>
-      {/* Logo & Crown Container */}
-      <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-[60%] z-10 flex flex-col items-center">
-        {/* Crown */}
-        <div className={`absolute -top-5 md:-top-7 ${rank === 1 ? '-left-2 md:-left-4 scale-125 -rotate-12' : '-left-1 -rotate-[15deg]'} z-20 drop-shadow-2xl`}>
-          <Crown size={rank === 1 ? 48 : 36} className={colors.crown} />
-        </div>
-        
+    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+      <div className="flex items-center p-3 md:p-4 gap-3 md:gap-5">
         {/* Game Logo */}
-        <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border-4 border-white/20 shadow-[0_8px_16px_rgba(0,0,0,0.4)] overflow-hidden bg-card">
-          {game.logo ? (
-            <img src={game.logo} alt={game.title} className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-3xl bg-muted">🎮</div>
-          )}
-        </div>
-      </div>
-
-      {/* Rank Ribbon */}
-      <div className={`absolute top-1/2 md:top-[45%] -translate-y-1/2 w-[110%] text-center py-1 font-black text-sm md:text-base rounded shadow-lg ${colors.ribbon} z-20 border border-black/10`}>
-        NO{rank}
-      </div>
-
-      {/* Info & Button */}
-      <div className="flex flex-col items-center mt-auto z-10 w-full px-2 pt-16 md:pt-14">
-        <h3 className="text-white font-bold text-xs md:text-base text-center truncate w-full drop-shadow-md mb-2">
-          {game.title}
-        </h3>
-        <Link href={`/game/${game.slug}`} className="w-full">
-          <button className="w-full bg-gradient-to-b from-green-400 to-green-600 hover:from-green-300 hover:to-green-500 border border-green-300 rounded-full py-1.5 md:py-2 text-white text-[10px] md:text-sm font-black shadow-[0_4px_0_rgb(21,128,61)] active:shadow-none active:translate-y-[4px] transition-all">
-            Download
-          </button>
+        <Link href={`/game/${game.slug}`} className="shrink-0">
+          <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden border border-gray-200">
+            {game.logo ? (
+              <img src={game.logo} alt={game.title} className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-4xl bg-gray-100">🎮</div>
+            )}
+          </div>
         </Link>
+
+        {/* Game Info */}
+        <div className="flex-1 min-w-0">
+          <Link href={`/game/${game.slug}`}>
+            <h3 className="text-base md:text-xl font-black text-red-700 leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+              {game.title} Yono Download
+            </h3>
+          </Link>
+          <p className="text-xs md:text-sm text-green-700 font-medium mt-0.5">
+            📱मोबाइल से BIND करते ही मिलेगा
+          </p>
+          {game.bonus && (
+            <p className="text-xs md:text-sm text-green-700 font-medium">
+              {game.bonus}
+            </p>
+          )}
+          <p className="text-sm md:text-lg font-black text-gray-800 mt-0.5">
+            Minimum Withdrawal ₹100
+          </p>
+        </div>
+
+        {/* Download Button */}
+        <div className="shrink-0 hidden sm:block">
+          <Link
+            href={`/game/${game.slug}`}
+            className="bg-red-600 hover:bg-red-700 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-lg font-bold text-xs md:text-sm flex items-center gap-2 transition-colors shadow-md"
+          >
+            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            DOWNLOAD
+          </Link>
+        </div>
       </div>
     </div>
   );
