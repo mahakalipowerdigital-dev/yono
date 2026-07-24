@@ -5,7 +5,7 @@ interface BreadcrumbItem {
   href?: string;
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yonogamekaatufaan.com";
 
 export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
   const allItems = [{ label: "Home", href: "/" }, ...items];

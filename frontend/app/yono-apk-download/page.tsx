@@ -78,7 +78,7 @@ export default async function YonoApkDownloadPage() {
         title="Yono APK Download Latest Version (2026) – Free & Safe"
         description="Complete guide to downloading Yono APK for Android. Safe, fast, free downloads with exclusive bonuses."
         url="/yono-apk-download"
-        image={`${process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com"}/yonogamekaatufan.jpg`}
+        image={`${process.env.NEXT_PUBLIC_SITE_URL || "https://www.yonogamekaatufaan.com"}/yonogamekaatufan.jpg`}
       />
       <script
         type="application/ld+json"

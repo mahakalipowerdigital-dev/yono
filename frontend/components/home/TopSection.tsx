@@ -1,5 +1,6 @@
 // Vercel deployment trigger
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Game } from '@/lib/types';
 
 export default function TopSection({ topGames = [] }: { topGames?: Game[] }) {
@@ -75,9 +76,9 @@ function GameBanner({ game }: { game: Game }) {
         <div className="flex items-center gap-3 md:gap-5 flex-1 min-w-0">
           {/* Game Logo */}
           <Link href={`/game/${game.slug}`} className="shrink-0">
-            <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden border border-gray-200 shadow-sm">
+            <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden border border-gray-200 shadow-sm relative">
               {game.logo ? (
-                <img src={game.logo} alt={game.title} className="w-full h-full object-cover" />
+                <Image src={game.logo} alt={game.title} fill className="object-cover" sizes="(max-width: 768px) 80px, 96px" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-4xl bg-gray-100">🎮</div>
               )}

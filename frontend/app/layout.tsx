@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "android games",
     "game download",
   ],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.yonogamekaatufaan.com"),
   icons: {
     icon: "/yonogamekaatufan.jpg",
     shortcut: "/yonogamekaatufan.jpg",

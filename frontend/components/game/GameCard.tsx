@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Game } from "@/lib/types";
 
 function StarRating({ rating }: { rating: number }) {
@@ -34,9 +35,9 @@ export default function GameCard({ game }: { game: Game }) {
         )}
 
         {/* Game Icon */}
-        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0">
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl flex items-center justify-center overflow-hidden flex-shrink-0 relative">
           {game.logo ? (
-            <img src={game.logo} alt={game.title} className="w-full h-full object-cover rounded-xl" loading="lazy" />
+            <Image src={game.logo} alt={game.title} fill className="object-cover rounded-xl" sizes="(max-width: 640px) 64px, 80px" />
           ) : (
             <span className="text-4xl">🎮</span>
           )}

@@ -1,4 +1,4 @@
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yonogamekaatufaan.com";
 
 interface ArticleSchemaProps {
   title: string;

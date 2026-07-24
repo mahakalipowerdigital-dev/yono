@@ -43,7 +43,7 @@ export default function DisclaimerPage() {
 
           <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Contact</h2>
           <p>
-            If you require any more information or have any questions about our site's disclaimer, please feel free to contact us by email at contact@yonogamekaatufan.com.
+            If you require any more information or have any questions about our site's disclaimer, please feel free to contact us by email at contact@yonogamekaatufaan.com.
           </p>
         </div>
       </div>

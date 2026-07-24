@@ -2,7 +2,7 @@ import HomeGameSection from "@/components/home/HomeGameSection";
 import { getGames } from "@/lib/api";
 import TopSection from "@/components/home/TopSection";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://yonogamekaatufan.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.yonogamekaatufaan.com";
 
 const orgSchema = {
   "@context": "https://schema.org",

@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getGame, getGames } from "@/lib/api";
 import DownloadButton from "@/components/game/DownloadButton";
@@ -116,9 +117,9 @@ export default async function GamePage({ params }: PageProps) {
               <div key={g._id || g.slug} className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-sm">
                 <div className="flex items-center p-3 gap-3">
                   <Link href={`/game/${g.slug}`} className="shrink-0">
-                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border border-gray-200">
+                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border border-gray-200 relative">
                       {g.logo ? (
-                        <img src={g.logo} alt={g.title} className="w-full h-full object-cover" />
+                        <Image src={g.logo} alt={g.title} fill className="object-cover" sizes="(max-width: 768px) 64px, 80px" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-3xl bg-gray-100">🎮</div>
                       )}
@@ -181,9 +182,9 @@ export default async function GamePage({ params }: PageProps) {
               <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start">
                 {/* Game Logo */}
                 <div className="shrink-0">
-                  <div className="w-28 h-28 rounded-xl overflow-hidden border border-gray-200">
+                  <div className="w-28 h-28 rounded-xl overflow-hidden border border-gray-200 relative">
                     {game.logo ? (
-                      <img src={game.logo} alt={game.title} className="w-full h-full object-cover" />
+                      <Image src={game.logo} alt={game.title} fill className="object-cover" sizes="112px" priority />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-5xl bg-gray-100">🎮</div>
                     )}
@@ -269,12 +270,13 @@ export default async function GamePage({ params }: PageProps) {
                 </h2>
                 <div className="flex gap-3 overflow-x-auto pb-2">
                   {game.screenshots.map((url: string, i: number) => (
-                    <img
+                    <Image
                       key={i}
                       src={url}
                       alt={`${game.title} screenshot ${i + 1}`}
+                      width={160}
+                      height={320}
                       className="w-40 h-auto rounded-lg border border-gray-200 flex-shrink-0"
-                      loading="lazy"
                     />
                   ))}
                 </div>
@@ -345,9 +347,9 @@ export default async function GamePage({ params }: PageProps) {
                 <div className="space-y-3">
                   {latest.map((g) => (
                     <Link key={g._id || g.slug} href={`/game/${g.slug}`} className="flex items-start gap-3 group">
-                      <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200">
+                      <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200 relative">
                         {g.logo ? (
-                          <img src={g.logo} alt={g.title} className="w-full h-full object-cover" />
+                          <Image src={g.logo} alt={g.title} fill className="object-cover" sizes="48px" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-xl bg-gray-100">🎮</div>
                         )}
