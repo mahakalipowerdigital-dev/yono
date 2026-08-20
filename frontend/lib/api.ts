@@ -103,3 +103,12 @@ export async function deleteGame(token: string, id: string) {
     method: 'DELETE', headers: authHeaders(token), cache: 'no-store'
   });
 }
+
+export async function changeAdminPassword(token: string, oldPassword: string, newPassword: string) {
+  return fetcher<{ message: string }>('/admin/password', {
+    method: 'PUT',
+    body: JSON.stringify({ oldPassword, newPassword }),
+    headers: authHeaders(token),
+    cache: 'no-store'
+  });
+}

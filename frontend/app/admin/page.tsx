@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "./layout";
-import { adminLogin, getDashboard } from "@/lib/api";
+import { adminLogin, getDashboard, changeAdminPassword } from "@/lib/api";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,6 +55,76 @@ function LoginForm() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+function ChangePassword() {
+  const { token, logout } = useAuth();
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token) return;
+    
+    if (newPassword !== confirmPassword) {
+      setError("New passwords do not match");
+      return;
+    }
+    
+    setLoading(true);
+    setError("");
+    setSuccess("");
+    
+    try {
+      await changeAdminPassword(token, oldPassword, newPassword);
+      setSuccess("Password updated successfully. Please login again.");
+      setOldPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      
+      // Auto logout after 2 seconds
+      setTimeout(() => {
+        logout();
+      }, 2000);
+    } catch (err: any) {
+      setError(err.message || "Failed to change password");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">🔒 Change Password</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleChangePassword} className="space-y-4 max-w-sm">
+          <Input
+            type="password" placeholder="Old Password" value={oldPassword}
+            onChange={(e) => setOldPassword(e.target.value)} required
+          />
+          <Input
+            type="password" placeholder="New Password" value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)} required minLength={6}
+          />
+          <Input
+            type="password" placeholder="Confirm New Password" value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)} required minLength={6}
+          />
+          {error && <p className="text-sm text-red-500">{error}</p>}
+          {success && <p className="text-sm text-green-500">{success}</p>}
+          <Button type="submit" className="bg-green-cta hover:bg-green-cta-hover" disabled={loading}>
+            {loading ? "Updating..." : "Change Password"}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -184,6 +254,9 @@ function Dashboard() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Change Password */}
+      <ChangePassword />
     </div>
   );
 }
