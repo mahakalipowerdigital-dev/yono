@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "./layout";
-import { adminLogin, getDashboard, changeAdminPassword } from "@/lib/api";
+import { adminLogin, getDashboard, changeAdminPassword, logoutAllDevices } from "@/lib/api";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -151,6 +151,19 @@ function Dashboard() {
       .finally(() => setLoading(false));
   };
 
+  const handleLogoutAll = async () => {
+    if (!token) return;
+    if (!confirm("Are you sure you want to log out all other devices?")) return;
+    
+    try {
+      await logoutAllDevices(token);
+      alert("All other devices have been logged out.");
+      fetchDashboard();
+    } catch (err: any) {
+      alert(err.message || "Failed to logout devices");
+    }
+  };
+
   useEffect(() => {
     fetchDashboard();
   }, [token]);
@@ -180,9 +193,14 @@ function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-        📊 Dashboard
-      </h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-heading)" }}>
+          📊 Dashboard
+        </h1>
+        <Button variant="outline" onClick={handleLogoutAll} className="text-red-500 border-red-500/30 hover:bg-red-500/10 hover:text-red-600 gap-2">
+          <span>🚪</span> Logout All Other Devices
+        </Button>
+      </div>
 
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -198,12 +216,12 @@ function Dashboard() {
             <p className="text-sm text-muted-foreground">Downloads</p>
           </CardContent>
         </Card>
-        {/* <Card>
+        <Card>
           <CardContent className="pt-6 text-center">
-            <p className="text-3xl font-bold">{data.categories?.length || 0}</p>
-            <p className="text-sm text-muted-foreground">Categories</p>
+            <p className="text-3xl font-bold text-blue-500">{data.activeSessions}</p>
+            <p className="text-sm text-muted-foreground">Active Sessions</p>
           </CardContent>
-        </Card> */}
+        </Card>
         <Card>
           <CardContent className="pt-6 text-center">
             <Link href="/admin/games/new" className="text-3xl">➕</Link>

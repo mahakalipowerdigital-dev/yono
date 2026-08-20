@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 const multer = require('multer');
 const Game = require('../models/Game');
 const Category = require('../models/Category');
@@ -20,7 +21,17 @@ router.post('/login', async (req, res) => {
     if (!admin || !(await admin.comparePassword(password))) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
-    const token = jwt.sign({ id: admin._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+    
+    // Generate session ID and store it
+    const sessionId = crypto.randomBytes(16).toString('hex');
+    admin.sessions.push({
+      sessionId,
+      ip: req.ip,
+      userAgent: req.headers['user-agent']
+    });
+    await admin.save();
+
+    const token = jwt.sign({ id: admin._id, sessionId }, process.env.JWT_SECRET, { expiresIn: '7d' });
     res.json({ token, admin: { id: admin._id, email: admin.email, name: admin.name } });
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -30,15 +41,18 @@ router.post('/login', async (req, res) => {
 // GET /api/admin/dashboard - Dashboard stats
 router.get('/dashboard', auth, async (req, res) => {
   try {
-    const [totalGames, totalDownloads, topGames, recentGames, categories] = await Promise.all([
+    const [totalGames, totalDownloads, topGames, recentGames, categories, adminUser] = await Promise.all([
       Game.countDocuments({ isActive: true }),
       Download.countDocuments(),
       Game.find({ isActive: true }).sort('-downloads').limit(5).select('title slug downloads logo').lean(),
       Game.find({ isActive: true }).sort('-createdAt').limit(10).select('title slug createdAt logo category').lean(),
-      Category.find().sort('order').lean()
+      Category.find().sort('order').lean(),
+      Admin.findById(req.adminId)
     ]);
 
-    res.json({ totalGames, totalDownloads, topGames, recentGames, categories });
+    const activeSessions = adminUser ? adminUser.sessions.length : 0;
+
+    res.json({ totalGames, totalDownloads, topGames, recentGames, categories, activeSessions });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -254,10 +268,28 @@ router.put('/password', auth, async (req, res) => {
       return res.status(400).json({ error: 'Incorrect old password' });
     }
 
+    // Keep only the current session, log out all others
+    admin.sessions = admin.sessions.filter(s => s.sessionId === req.sessionId);
     admin.password = newPassword;
     await admin.save();
 
-    res.json({ message: 'Password updated successfully' });
+    res.json({ message: 'Password updated successfully. Other devices logged out.' });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// POST /api/admin/logout-all - Logout all other devices
+router.post('/logout-all', auth, async (req, res) => {
+  try {
+    const admin = await Admin.findById(req.adminId);
+    if (!admin) return res.status(404).json({ error: 'Admin not found' });
+
+    // Keep only the current session
+    admin.sessions = admin.sessions.filter(s => s.sessionId === req.sessionId);
+    await admin.save();
+
+    res.json({ message: 'All other devices have been logged out successfully.' });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

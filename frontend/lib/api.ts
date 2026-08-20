@@ -112,3 +112,11 @@ export async function changeAdminPassword(token: string, oldPassword: string, ne
     cache: 'no-store'
   });
 }
+
+export async function logoutAllDevices(token: string) {
+  return fetcher<{ message: string }>('/admin/logout-all', {
+    method: 'POST',
+    headers: authHeaders(token),
+    cache: 'no-store'
+  });
+}

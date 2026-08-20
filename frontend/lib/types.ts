@@ -53,6 +53,7 @@ export interface DashboardData {
   topGames: Game[];
   recentGames: Game[];
   categories: Category[];
+  activeSessions: number;
 }
 
 export interface PaginatedResponse<T> {
