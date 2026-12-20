@@ -80,9 +80,15 @@ export async function getDashboard(token: string) {
   return fetcher<import('./types').DashboardData>('/admin/dashboard', { headers: authHeaders(token), cache: 'no-store' });
 }
 
-export async function getAdminGames(token: string, page = 1) {
+export async function getAdminGames(token: string, page = 1, limit = 50) {
   return fetcher<{ games: import('./types').Game[]; pagination: { page: number; limit: number; total: number; pages: number } }>(
-    `/admin/games?page=${page}`, { headers: authHeaders(token), cache: 'no-store' }
+    `/admin/games?page=${page}&limit=${limit}`, { headers: authHeaders(token), cache: 'no-store' }
+  );
+}
+
+export async function getAdminGame(token: string, id: string) {
+  return fetcher<{ game: import('./types').Game }>(
+    `/admin/games/${id}`, { headers: authHeaders(token), cache: 'no-store' }
   );
 }
 

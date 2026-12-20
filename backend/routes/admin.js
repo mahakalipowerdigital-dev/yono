@@ -195,16 +195,39 @@ router.delete('/games/:id', auth, async (req, res) => {
 // GET /api/admin/games - List all games (including inactive)
 router.get('/games', auth, async (req, res) => {
   try {
-    const { page = 1, limit = 50 } = req.query;
-    const skip = (parseInt(page) - 1) * parseInt(limit);
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.max(1, Math.min(200, parseInt(req.query.limit, 10) || 50));
+    const skip = (page - 1) * limit;
 
     const [games, total] = await Promise.all([
-      Game.find().sort({ position: 1, createdAt: -1 }).skip(skip).limit(parseInt(limit)).lean(),
+      Game.find().sort({ position: 1, createdAt: -1 }).skip(skip).limit(limit).lean(),
       Game.countDocuments()
     ]);
 
-    res.json({ games, pagination: { page: parseInt(page), limit: parseInt(limit), total, pages: Math.ceil(total / parseInt(limit)) } });
+    res.json({
+      games,
+      pagination: {
+        page,
+        limit,
+        total,
+        pages: Math.max(1, Math.ceil(total / limit))
+      }
+    });
   } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// GET /api/admin/games/:id - Get a single game by ID (including inactive)
+router.get('/games/:id', auth, async (req, res) => {
+  try {
+    const game = await Game.findById(req.params.id).lean();
+    if (!game) return res.status(404).json({ error: 'Game not found' });
+    res.json({ game });
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(404).json({ error: 'Game not found' });
+    }
     res.status(500).json({ error: error.message });
   }
 });

@@ -1,15 +1,14 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect, useCallback, use } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../../layout";
-import { updateGame } from "@/lib/api";
+import { getAdminGame, updateGame } from "@/lib/api";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import type { Game } from "@/lib/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
@@ -27,49 +26,64 @@ export default function EditGamePage({ params }: { params: Promise<{ id: string 
   const { token } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
   const [form, setForm] = useState<Record<string, any>>({});
 
-  useEffect(() => {
+  const getReturnUrl = () => {
+    if (typeof window === "undefined") return "/admin/games";
+    const search = new URLSearchParams(window.location.search);
+    const page = search.get("page");
+    const limit = search.get("limit");
+    const backParams = new URLSearchParams();
+    if (page) backParams.set("page", page);
+    if (limit) backParams.set("limit", limit);
+    const qs = backParams.toString();
+    return qs ? `/admin/games?${qs}` : "/admin/games";
+  };
+
+  const loadGame = useCallback(async () => {
     if (!token) return;
-    // Fetch game by listing and finding by id
-    fetch(`${API_BASE}/admin/games`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((r) => r.json())
-      .then((data) => {
-        const game = data.games.find((g: Game) => g._id === id);
-        if (game) {
-          setForm({
-            ...game,
-            tags: game.tags?.join(", ") || "",
-            screenshots: game.screenshots?.join(", ") || "",
-            faqQ1: game.faq?.[0]?.question || "",
-            faqA1: game.faq?.[0]?.answer || "",
-            faqQ2: game.faq?.[1]?.question || "",
-            faqA2: game.faq?.[1]?.answer || "",
-            faqQ3: game.faq?.[2]?.question || "",
-            faqA3: game.faq?.[2]?.answer || "",
-            rating: String(game.rating || 4.5),
-            position: String(game.position !== undefined ? game.position : 1000),
-            releaseDate: (() => {
-              if (!game.releaseDate) return "";
-              try {
-                const d = new Date(game.releaseDate);
-                if (isNaN(d.getTime())) return "";
-                return d.toISOString().slice(0, 16);
-              } catch (e) {
-                return "";
-              }
-            })(),
-          });
-        }
-      })
-      .catch(console.error)
-      .finally(() => setLoading(false));
+    setLoading(true);
+    setLoadError("");
+    try {
+      const { game } = await getAdminGame(token, id);
+      setForm({
+        ...game,
+        tags: game.tags?.join(", ") || "",
+        screenshots: game.screenshots?.join(", ") || "",
+        faqQ1: game.faq?.[0]?.question || "",
+        faqA1: game.faq?.[0]?.answer || "",
+        faqQ2: game.faq?.[1]?.question || "",
+        faqA2: game.faq?.[1]?.answer || "",
+        faqQ3: game.faq?.[2]?.question || "",
+        faqA3: game.faq?.[2]?.answer || "",
+        rating: String(game.rating || 4.5),
+        position: String(game.position !== undefined ? game.position : 1000),
+        releaseDate: (() => {
+          if (!game.releaseDate) return "";
+          try {
+            const d = new Date(game.releaseDate);
+            if (isNaN(d.getTime())) return "";
+            return d.toISOString().slice(0, 16);
+          } catch {
+            return "";
+          }
+        })(),
+      });
+    } catch (err: any) {
+      console.error(err);
+      setLoadError(err.message || "Failed to load game");
+    } finally {
+      setLoading(false);
+    }
   }, [token, id]);
+
+  useEffect(() => {
+    loadGame();
+  }, [loadGame]);
 
   const updateField = (field: string, value: string | boolean) => {
     setForm((prev: Record<string, any>) => ({ ...prev, [field]: value }));
@@ -167,7 +181,7 @@ export default function EditGamePage({ params }: { params: Promise<{ id: string 
         position: isNaN(parseInt(form.position)) ? 1000 : parseInt(form.position),
       });
 
-      router.push("/admin/games");
+      router.push(getReturnUrl());
     } catch (err: any) {
       setError(err.message || "Failed to update game");
     }
@@ -178,6 +192,19 @@ export default function EditGamePage({ params }: { params: Promise<{ id: string 
     return (
       <div className="flex justify-center py-12">
         <div className="animate-spin h-8 w-8 border-2 border-green-cta border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="text-center py-12 space-y-4">
+        <p className="text-4xl">⚠️</p>
+        <p className="text-red-500">{loadError}</p>
+        <div className="flex justify-center gap-3">
+          <Button onClick={loadGame} variant="outline">Retry</Button>
+          <Button onClick={() => router.push(getReturnUrl())} variant="ghost">Back to Games</Button>
+        </div>
       </div>
     );
   }
@@ -342,7 +369,7 @@ export default function EditGamePage({ params }: { params: Promise<{ id: string 
           <Button type="submit" className="bg-green-cta hover:bg-green-cta-hover flex-1" disabled={saving}>
             {saving ? "Saving..." : "Save Changes"}
           </Button>
-          <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
+          <Button type="button" variant="outline" onClick={() => router.push(getReturnUrl())}>Cancel</Button>
         </div>
       </form>
     </div>
